@@ -10,6 +10,7 @@ Company website for **The Doron**: AI solutions, cloud services, automation & ro
 | `services/*.html` | One page per service, plus `services.css` and `tabs-data.js` |
 | `images/` | Favicons and partner screenshots |
 | `_build/make_services.py` | Generates the `services/` files; edit content there and re-run |
+| `brand/` | Logo kit: SVG logos, PNG exports, logo sheet and concepts, and the scripts that draw them (`brand/_source/`). Not deployed. |
 
 ## Run it locally
 

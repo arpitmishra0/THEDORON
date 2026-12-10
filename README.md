@@ -23,11 +23,12 @@ Then visit http://localhost:8765. (Opening `index.html` directly from disk works
 
 ## Publish
 
-Any static host works: GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder), Netlify or shared hosting.
+Deployed on **Vercel** from this repository: every push to `main` goes live automatically. `vercel.json` turns on clean URLs (`/services/ai-solutions` instead of `.html`), and `.vercelignore` keeps `_build/` and this README off the live site. No build command and no output directory are needed (Framework preset: Other).
+
+Any other static host also works: GitHub Pages, Netlify or shared hosting.
 
 ## Still to replace before launch
 
-- Contact email `hello@thedoron.com` and phone `+91 00000 00000`
 - Sample data in the AI assistant demo
 - The technology list in the scrolling strip
 - The contact form has no backend yet (it opens the visitor's email app)

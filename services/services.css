@@ -1,5 +1,5 @@
 /* Shared styles for service pages. VOICE/IDEA follow the home page: warm black, stone, brick, ember; Schibsted Grotesk */
-:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#0b1726);--ink:light-dark(#14202e,#eef2f7);--mute:light-dark(#4f5b6b,#a7b3c4);--panel:light-dark(#ffffff,#13233a);--line:light-dark(#d9dee6,#24364f);--brick:light-dark(#6b4fa0,#b9a0e8);--ember:#c9b3f0;--dark:#0f2540;--dk2:#17314f;--dkline:#24406a;--on:#eef2f7;--onm:#a7b3c4;--soft:light-dark(#eef1f5,#10203a)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#0b1726);--ink:light-dark(#14202e,#eef2f7);--mute:light-dark(#4f5b6b,#a7b3c4);--panel:light-dark(#ffffff,#13233a);--line:light-dark(#d9dee6,#24364f);--brick:light-dark(#4b4f58,#c4c4c9);--ember:#d4d4d8;--dark:#0f2540;--dk2:#17314f;--dkline:#24406a;--on:#eef2f7;--onm:#a7b3c4;--soft:light-dark(#eef1f5,#10203a)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -43,7 +43,7 @@ p{margin:0}
 .wins li{padding:8px 14px;border-radius:999px;background:var(--dk2);border:1px solid var(--dkline);font-weight:600;font-size:15px}
 .orb{position:relative;aspect-ratio:1;width:min(100%,440px);justify-self:center}
 .orb svg.rings{position:absolute;inset:0;width:100%;height:100%}
-.orb .core{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9a0e8,#8a4650);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(217,200,245,.18),0 30px 80px -20px rgba(185,160,232,.7);color:#fff}
+.orb .core{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4c4c9,#8a4650);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(220,220,225,.18),0 30px 80px -20px rgba(180,180,188,.7);color:#fff}
 .orb .core svg{width:48%;height:48%}
 .spin{transform-origin:200px 200px;animation:spin 40s linear infinite}
 .spin.r{animation-duration:60s;animation-direction:reverse}
@@ -95,17 +95,17 @@ footer a:hover{color:var(--on)}
 @media(max-width:600px){.grid3,.others{grid-template-columns:minmax(0,1fr)}.uses div{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none}.card,.btn,.others a{transition:none}}
 /* classic navy & gold overrides */
-/* liquid lavender */
-:root{--lav:#d9c8f5;--lav-ink:#6b4fa0;--liquid:linear-gradient(115deg,#c7b0ee 0%,#e6dafa 18%,#f6f1ff 32%,#d9c8f5 48%,#ece4fb 64%,#cbb6f0 82%,#e6dafa 100%)}
+/* liquid grey */
+:root{--grey:#e3e3e6;--grey-ink:#4b4f58;--liquid:linear-gradient(115deg,#d2d2d6 0%,#ededf0 18%,#f8f8f9 32%,#e3e3e6 48%,#f0f0f2 64%,#d6d6da 82%,#ededf0 100%)}
 @keyframes liquid{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 .btn.solid,.dot{background:var(--liquid);background-size:200% 100%;animation:liquid 7s linear infinite;border-color:transparent;color:#0f2540}
-.btn.solid:hover{box-shadow:0 10px 30px -10px #d9c8f5}
+.btn.solid:hover{box-shadow:0 10px 30px -10px #e3e3e6}
 h1 em{background:var(--liquid);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:liquid 7s linear infinite}
 @media(prefers-reduced-motion:reduce){.btn.solid,.dot,h1 em{animation:none}}
 .cta{background:var(--liquid);background-size:200% 100%;animation:liquid 7s linear infinite}
 .orb .core{background:var(--liquid);background-size:200% 100%;animation:liquid 7s linear infinite}
 /* light & rich */
-:root{color-scheme:light;--bg:#f7f5f0;--ink:#14202e;--mute:#4f5b6b;--panel:#ffffff;--line:#d9dee6;--brick:#6b4fa0;--ember:#73519f;--dark:#eaf0f8;--dk2:#ffffff;--dkline:#d3dcea;--on:#0f2540;--onm:#4a5b74;--soft:#eef1f5}
+:root{color-scheme:light;--bg:#f7f5f0;--ink:#14202e;--mute:#4f5b6b;--panel:#ffffff;--line:#d9dee6;--brick:#4b4f58;--ember:#555962;--dark:#eaf0f8;--dk2:#ffffff;--dkline:#d3dcea;--on:#0f2540;--onm:#4a5b74;--soft:#eef1f5}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 .nav{background:color-mix(in srgb,#ffffff 90%,transparent);border-bottom-color:#d9dee6}
 .hero{background:linear-gradient(180deg,#e8eff9 0%,#f3f6fb 70%,#f7f5f0 100%)}
@@ -121,23 +121,23 @@ section.dark:not(.hero) .step p{color:#c7d1df}
 .partner b{color:#fff}
 footer{background:#0f2540;color:#b3bfcf}
 footer a:hover{color:#fff}
-.btn.solid{background:#d9c8f5;border-color:#d9c8f5;color:#0f2540}
-.btn.solid:hover{box-shadow:0 10px 30px -10px #d9c8f5}
-.dot{color:#0f2540;background:#d9c8f5}
-.cta{background:#d9c8f5;color:#0f2540}
+.btn.solid{background:#e3e3e6;border-color:#e3e3e6;color:#0f2540}
+.btn.solid:hover{box-shadow:0 10px 30px -10px #e3e3e6}
+.dot{color:#0f2540;background:#e3e3e6}
+.cta{background:#e3e3e6;color:#0f2540}
 .cta .btn{background:#0f2540;color:#fff;border-color:#0f2540}
 .orb .core{color:#0f2540}
 /* no dark themes: everything light */
-section.dark:not(.hero){background:#f6f2fd;color:#0f2540}
+section.dark:not(.hero){background:#f5f5f6;color:#0f2540}
 section.dark:not(.hero) .lede{color:#4a5b74}
 section.dark:not(.hero) .step p{color:#4a5b74}
-.dot{box-shadow:0 0 0 6px #f6f2fd}
-.partner{background:#fff;color:#0f2540;border:1px solid #e2d9f3}
+.dot{box-shadow:0 0 0 6px #f5f5f6}
+.partner{background:#fff;color:#0f2540;border:1px solid #e4e4e7}
 .partner p{color:#4a5b74}
 .partner b{color:#0f2540}
-footer{background:#f6f2fd;color:#4a5b74;border-top:1px solid #e2d9f3}
+footer{background:#f5f5f6;color:#4a5b74;border-top:1px solid #e4e4e7}
 footer a:hover{color:#0f2540}
-h1 em{background-image:linear-gradient(115deg,#7d5cc0 0%,#a184de 25%,#8c6ccc 50%,#b39ae6 75%,#7d5cc0 100%)}
+h1 em{background-image:linear-gradient(115deg,#5c606a 0%,#8a8d95 25%,#6e727b 50%,#a3a6ad 75%,#5c606a 100%)}
 /* smooth fonts and graphics */
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body{font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
@@ -150,7 +150,7 @@ b,strong{font-weight:650}
 svg{shape-rendering:geometricPrecision}
 a,button,.btn,.chip,.tab,.card,.co-art,.tp-grid article,.tp-steps li,input,select,textarea{transition:background-color .35s cubic-bezier(.22,.8,.24,1),color .35s cubic-bezier(.22,.8,.24,1),border-color .35s cubic-bezier(.22,.8,.24,1),box-shadow .45s cubic-bezier(.22,.8,.24,1),transform .45s cubic-bezier(.22,.8,.24,1)}
 .btn:hover,.card:hover,.tp-grid article:hover{transform:translateY(-3px)}
-.tp-grid article:hover{box-shadow:0 18px 36px -24px rgba(15,37,64,.28);border-color:#d9c8f5}
+.tp-grid article:hover{box-shadow:0 18px 36px -24px rgba(15,37,64,.28);border-color:#e3e3e6}
 .card,.tpanel,.chat,.co,.panel,.detail,.tp-grid article,.tp-steps li{box-shadow:0 1px 2px rgba(15,37,64,.04),0 12px 32px -22px rgba(15,37,64,.22)}
 .tpanel{animation:tpin .6s cubic-bezier(.22,.8,.24,1)}
 @keyframes tpin{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}

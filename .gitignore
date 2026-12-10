@@ -1,0 +1,10 @@
+# Local backups and preview screenshots (not part of the live site)
+_backup-*/
+_mobile-preview/
+index-v1.html
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/

@@ -6,8 +6,10 @@ Company website for **The Doron**: AI solutions, cloud services, automation & ro
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page (hero, service tabs, partners, FAQ, contact) |
-| `services/*.html` | One page per service, plus `services.css` and `tabs-data.js` |
+| `index.html` | Home page (circuit-board hero and technology strip) |
+| `services.html`, `partners.html`, `faq.html`, `contact.html` | One page per section; the AI demo and savings calculator are tabs on `services.html` |
+| `site.css`, `site.js` | Styles and script shared by the top-level pages |
+| `services/*.html` | One detail page per service, plus `services.css` and `tabs-data.js` |
 | `images/` | Favicons and partner screenshots |
 | `_build/make_services.py` | Generates the `services/` files; edit content there and re-run |
 | `brand/` | Logo kit: SVG logos, PNG exports, logo sheet and concepts, and the scripts that draw them (`brand/_source/`). Not deployed. |

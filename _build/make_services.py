@@ -340,17 +340,17 @@ def page(s):
 <body>
 <header class="nav"><div class="wrap">
 <a class="logo" href="../index.html" aria-label="The Doron home">{logo("dcutNav",40)}</a>
-<nav class="links" aria-label="Main"><a href="../index.html#services">Services</a><a href="../index.html#partners">Partners</a><a href="../index.html#ai">AI demo</a><a href="../index.html#process">Process</a><a href="../index.html#faq">FAQ</a></nav>
-<a class="btn solid" href="../index.html#contact">Start a project</a>
+<nav class="links" aria-label="Main"><a href="../services.html">Services</a><a href="../services.html#tab-ai">AI demo</a><a href="../services.html#tab-auto">Savings</a><a href="../partners.html">Partners</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a></nav>
+<a class="btn solid" href="../contact.html">Start a project</a>
 </div></header>
 <main>
 <section class="band dark hero"><div class="wrap">
 <div class="hero-txt">
-<p class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#services">Services</a> / {e(s["title"])}</p>
+<p class="crumb"><a href="../index.html">Home</a> / <a href="../services.html">Services</a> / {e(s["title"])}</p>
 <h1>{s["h1"]}</h1>
 <p class="lede">{e(s["lede"])}</p>
 <ul class="wins">{''.join(f"<li>{e(w)}</li>" for w in s["wins"])}</ul>
-<div class="actions"><a class="btn solid" href="../index.html#contact">Book a free consultation</a><a class="btn" href="#deliver">What we deliver</a></div>
+<div class="actions"><a class="btn solid" href="../contact.html">Book a free consultation</a><a class="btn" href="#deliver">What we deliver</a></div>
 </div>
 <div class="orb" aria-hidden="true">{rings()}<div class="core">{svg(s["key"], sw=1.6)}</div></div>
 </div></section>
@@ -379,7 +379,7 @@ def page(s):
 
 <section class="band cta"><div class="wrap">
 <div><h2>Let’s talk about {e(s["title"].lower())}</h2><p>Tell us what you need. The first consultation is free, and you get a clear plan and quote before any work starts.</p></div>
-<a class="btn" href="../index.html#contact">Start a project</a>
+<a class="btn" href="../contact.html">Start a project</a>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -389,7 +389,7 @@ def page(s):
 </main>
 <footer class="band" style="padding-block:36px"><div class="wrap">
 <a class="logo" href="../index.html" aria-label="The Doron home">{logo("dcutFoot",44)}</a>
-<nav aria-label="Footer"><a href="../index.html#services">Services</a><a href="../index.html#partners">Partners</a><a href="../index.html#process">Process</a><a href="../index.html#contact">Contact</a></nav>
+<nav aria-label="Footer"><a href="../services.html">Services</a><a href="../services.html#tab-ai">AI demo</a><a href="../partners.html">Partners</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a></nav>
 <span>© 2026 The Doron. All rights reserved.</span>
 </div></footer>
 </body>
@@ -440,7 +440,10 @@ footer a:hover{color:var(--amber)}
 ::-webkit-scrollbar{height:6px;width:8px;background:#0b1813}
 ::-webkit-scrollbar-thumb{background:#8a6a36;border-radius:4px}
 '''
-open(os.path.join(OUT, 'services.css'), 'w', encoding='utf-8').write(CSS + "\n" + CIRCUIT)
+NAVROW = r'''
+/* phone/tablet: nav links as a scrollable row under the logo */
+@media(max-width:860px){.nav .wrap{flex-wrap:wrap;row-gap:0;min-height:60px}.nav .links{display:flex;order:3;flex:1 0 100%;margin:0 -7px;padding-bottom:6px;justify-content:space-between}.nav .links a{padding:6px 7px;font-size:13.5px}.nav .links a[href$="tab-auto"]{display:none}html{scroll-padding-top:92px}}'''
+open(os.path.join(OUT, 'services.css'), 'w', encoding='utf-8').write(CSS + "\n" + CIRCUIT + NAVROW)
 for s in S:
     open(os.path.join(OUT, s['slug'] + '.html'), 'w', encoding='utf-8').write(page(s))
 print('wrote', len(S), 'pages to', OUT)

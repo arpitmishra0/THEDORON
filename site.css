@@ -552,3 +552,13 @@ main{flex:1}
 
 /* phone/tablet: nav links as a scrollable row under the logo */
 @media(max-width:860px){.nav .wrap{flex-wrap:wrap;row-gap:0;min-height:60px}.nav .links{display:flex;order:3;flex:1 0 100%;margin:0 -5px;padding-bottom:6px;gap:0;justify-content:space-between}.nav .links a{padding:6px 5px;font-size:13px}html{scroll-padding-top:92px}.tabs{top:90px}}
+/* phone hero: headline, network and service list fit on one screen */
+@media(max-width:600px){
+.hero{padding-top:14px;padding-bottom:14px}
+.hero h1,.hero-grid h1{font-size:clamp(25px,7.2vw,30px);line-height:1.1}
+.hero-grid{gap:6px}
+.net svg{max-height:min(340px,44vh);margin-inline:auto}
+.legend{gap:0 8px;padding:4px 10px;margin-top:0}
+.legend button{min-height:34px;font-size:12.5px;gap:7px}
+.legend svg{width:24px;height:24px;padding:4px}
+}

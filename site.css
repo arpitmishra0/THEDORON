@@ -551,4 +551,4 @@ main{flex:1}
 .page-top{padding-top:clamp(28px,4vw,48px)}
 
 /* phone/tablet: nav links as a scrollable row under the logo */
-@media(max-width:860px){.nav .wrap{flex-wrap:wrap;row-gap:0;min-height:60px}.nav .links{display:flex;order:3;flex:1 0 100%;margin:0 -7px;padding-bottom:6px;justify-content:space-between}.nav .links a{padding:6px 7px;font-size:13.5px}.nav .links a[href$="tab-auto"]{display:none}html{scroll-padding-top:92px}.tabs{top:90px}}
+@media(max-width:860px){.nav .wrap{flex-wrap:wrap;row-gap:0;min-height:60px}.nav .links{display:flex;order:3;flex:1 0 100%;margin:0 -5px;padding-bottom:6px;gap:0;justify-content:space-between}.nav .links a{padding:6px 5px;font-size:13px}html{scroll-padding-top:92px}.tabs{top:90px}}

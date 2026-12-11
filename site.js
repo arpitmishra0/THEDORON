@@ -126,30 +126,14 @@ $('ask').addEventListener('click',e=>{
   },calm?0:700);
 });
 
-/* savings calculator */
-const inr=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
-const nf=new Intl.NumberFormat('en-IN');
-const calc=()=>{
-  const p=+$('c1').value,h=+$('c2').value,r=+$('c3').value,a=+$('c4').value;
-  ['c1','c2','c3','c4'].forEach(id=>{const el=$(id);el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')});
-  $('o1').textContent=p;$('o2').textContent=h+' h';$('o3').textContent=inr.format(r);$('o4').textContent=a+'%';
-  const total=p*h*26,saved=Math.round(total*a/100),after=total-saved;
-  $('hrs').textContent=nf.format(saved);
-  $('mon').textContent=inr.format(saved*r);$('yr').textContent=inr.format(saved*r*12);
-  $('b1').style.width='100%';$('b2').style.width=(after/total*100)+'%';
-  $('v1').textContent=nf.format(Math.round(total))+' h';$('v2').textContent=nf.format(Math.round(after))+' h';
-};
-document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc));calc();
-
-
 /* service tabs */
 const D=window.DORON_SVC||{};
 const ORDER=S.map(x=>x[0]).filter(k=>D[k]);
-const WIDGET={ai:['w-chat','Try it: ask the assistant'],auto:['w-calc','Estimate your savings'],data:['w-cmp','Before and after']};
+const WIDGET={ai:['w-chat','Try it: ask the assistant'],auto:['w-evolve','How AI and automation are changing work'],data:['w-cmp','Before and after']};
 $('tabs').innerHTML=ORDER.map(k=>`<button class="tab" role="tab" type="button" id="tab-btn-${k}" data-k="${k}" aria-selected="false" aria-controls="tpanel">${svg(k,20)}<span>${esc(D[k].title)}</span></button>`).join('');
 let curTab=null;
 const openTab=(k,scroll)=>{if(!D[k])return;
-  const hold=$('widgets');['w-chat','w-calc','w-cmp'].forEach(id=>{const w=$(id);if(w&&w.parentNode!==hold)hold.appendChild(w)});
+  const hold=$('widgets');['w-chat','w-evolve','w-cmp'].forEach(id=>{const w=$(id);if(w&&w.parentNode!==hold)hold.appendChild(w)});
   const d=D[k],sv=S.find(x=>x[0]===k);
   const side=WIDGET[k]?`<div class="tp-wtitle">${WIDGET[k][1]}</div><div class="tp-slot"></div>`:`<div class="tp-wtitle">Where it helps</div><div class="tp-uses">${d.uses.map(u=>`<div><b>${esc(u[0])}</b><p>${esc(u[1])}</p></div>`).join('')}</div>`;
   const partner=d.partner?`<div class="tp-partner"><span>Recommended partner</span><a href="${d.partner[1]}" target="_blank" rel="noopener">${esc(d.partner[0])} ↗</a></div>`:'';

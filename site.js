@@ -45,7 +45,7 @@ net+=`<g class="core"><rect class="halo" x="${cx-CH-26}" y="${cy-CH-26}" width="
 N.forEach((s,i)=>{const[x,y]=NP[i],lx=cx+(RO+22)*Math.cos(ang[i]),ly=cy+(RO+22)*Math.sin(ang[i])+7;net+=`<g class="node" data-i="${i}"><circle class="pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="35"/><circle class="r" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="35"/><g transform="translate(${(x-15).toFixed(1)} ${(y-15).toFixed(1)}) scale(1.25)">${IC[s[0]]}</g><text class="lb" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">${s[1].replace(' & ',' &amp; ')}</text></g>`});
 $('net').innerHTML=net;
 $('legend').innerHTML=N.map((s,i)=>`<button type="button" data-i="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="#e0a24a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[s[0]]}</svg>${s[1]}</button>`).join('');
-$('legend').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.href='services.html#tab-'+N[+b.dataset.i][0]});
+$('legend').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.href='services/'+PG[N[+b.dataset.i][0]]+'.html'});
 const fitVB=()=>$('net').setAttribute('viewBox',innerWidth<600?'110 -20 540 700':'60 -10 900 680');fitVB();addEventListener('resize',fitVB);
 
 /* circuit-board hero: a living PCB. Copper traces, vias, pads and silkscreen; signals race along buses into the Organization chip; the pointer lights the copper like a torch */
@@ -94,7 +94,7 @@ const pick=i=>{cur=i;
   document.querySelectorAll('#net .node').forEach(g=>g.classList.toggle('on',g.dataset.i==i));
   document.querySelectorAll('#net .wire').forEach((w,k)=>w.classList.toggle('on',k==i));};
 const stop=()=>{clearInterval(auto);auto=null};
-$('net').addEventListener('click',e=>{const g=e.target.closest('.node');if(g){stop();location.href='services.html#tab-'+N[+g.dataset.i][0]}});
+$('net').addEventListener('click',e=>{const g=e.target.closest('.node');if(g){stop();location.href='services/'+PG[N[+g.dataset.i][0]]+'.html'}});
 pick(0);
 if(!calm)auto=setInterval(()=>pick((cur+1)%N.length),4000);
 }
@@ -159,23 +159,21 @@ $('route').innerHTML=P.map((s,i)=>`<div class="step"><div class="dot">${i+1}</di
 
 }
 /* faq */
-const F=[['How much does a project cost?','It depends on scope. A company website is the smallest project; AI, cloud and custom apps are quoted after a free discovery call. You always get a fixed quote before we start.'],['Is our data safe if we use AI?','Yes. We can run AI models privately on your own server or a secure cloud account in your name, so your business data is never used to train public models.'],['Which cloud should we choose?','We compare AWS, Azure, Google Cloud and a private server for your needs and budget, and recommend the simplest option that meets them.'],['How long does it take?','A website typically takes two to four weeks. Automation, AI and app projects take from six weeks upward, delivered in stages so you can use parts early.'],['Can you work with our existing software?','Usually, yes. We connect to tools you already use, such as accounting software, spreadsheets, email and WhatsApp, so no past data is lost.'],['What happens after launch?','Support plans cover monitoring, fixes, updates, backups and small improvements, plus training for new staff.']];
-if($('faqs'))$('faqs').innerHTML=F.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
-$('year').textContent=new Date().getFullYear();
+const F=[["How much does a project cost?", "It depends on what you need. After a free first consultation you get a written scope and a fixed quote before any work starts, so there are no surprises.", "price cost budget quote charge fee rate expensive cheap money"], ["How long does a project take?", "A company website typically takes two to four weeks. Automation, AI and app projects take from six weeks upward and are delivered in stages, so you can start using parts early.", "time timeline long week weeks month duration deadline fast quick soon"], ["Is our business data safe if we use AI?", "Yes. AI can run on your own server or a private cloud account in your name, so your business data is never used to train public models.", "safe safety security secure private privacy data confidential leak"], ["Can you connect to the software we already use?", "Usually, yes. We connect to tools you already use, such as Tally, Excel, email and WhatsApp, so you keep your past data and do not have to start over.", "tally excel erp existing software integrate integration connect crm sap busy"], ["Can you build a WhatsApp or website chatbot?", "Yes. A chatbot can answer customer questions, share order status and take enquiries around the clock, in English, Hindi or Gujarati.", "whatsapp chatbot bot chat hindi gujarati language customer support reply"], ["Can you help a factory or trading business?", "Yes. Many of our services are built for factories, traders and distributors: order and stock records, document reading, dashboards and shop-floor automation. For robotics and machine vision we work with our partner ClearBin AI Systems.", "factory manufacturing manufacturer steel metal plant production trading trader distributor distribution industry industrial robot robotics"], ["Which cloud should we choose?", "We compare AWS, Azure, Google Cloud and a private server for your needs and budget, and recommend the simplest option that meets them.", "cloud aws azure google server hosting host"], ["Can you take over a system someone else built?", "Yes. After a health check we can take over support for most websites and business apps.", "existing old take over maintain fix redesign another agency built"], ["What happens after launch?", "Support plans cover monitoring, fixes, updates, backups and small improvements, plus training for new staff.", "support maintenance after launch update updates training help"], ["How do we get started?", "Message us on WhatsApp, use the project assistant on this page or send the enquiry form. The first consultation is free.", "start begin contact call meet meeting consultation enquiry talk"]];
+if($('faqs'))$('faqs').innerHTML=F.map((q,i)=>`<details data-k="${q[2]}"${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
-/* contact form */
-if($('f')){
-const v=id=>$(id).value.trim();
-$('f').addEventListener('submit',e=>{
+/* contact form: sends the enquiry on WhatsApp */
+window.DORON_SERVICES=S.map(s=>s[1]);
+if($('cf')){
+const v=id=>$(id).value.trim(),bad=(m,id)=>{$('er').textContent=m;$(id).focus()};
+$('cf').addEventListener('submit',e=>{
   e.preventDefault();
-  if(!v('nm')){$('er').textContent='Please add your name.';$('nm').focus();return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em'))){$('er').textContent='Please add a valid email address.';$('em').focus();return}
+  if(!v('nm'))return bad('Please add your name.','nm');
+  if(!/\d{8}/.test(v('ph').replace(/\D/g,''))&&!v('em'))return bad('Please add a phone number or email so we can reply.','ph');
+  if(v('em')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em')))return bad('Please check the email address.','em');
   $('er').textContent='';
-  const txt=`Name: ${v('nm')}\nCompany: ${v('co')||'-'}\nEmail: ${v('em')}\nPhone: ${v('ph')||'-'}\nService: ${v('sv')}\n\n${v('ms')}`;
-  $('sum').textContent=txt;
-  $('ml').href='mailto:arpitkarav@gmail.com?subject='+encodeURIComponent('Project enquiry: '+v('sv'))+'&body='+encodeURIComponent(txt);
-  $('dn').classList.add('show');$('dn').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
+  const txt=`New enquiry from the website\nName: ${v('nm')}\nCompany: ${v('co')||'-'}\nEmail: ${v('em')||'-'}\nPhone: ${v('ph')||'-'}\nService: ${v('sv')}\nRequirement: ${v('rq')}\nStart: ${v('tm')}`+(v('ms')?`\nDetails: ${v('ms')}`:'');
+  window.open('https://wa.me/919106732966?text='+encodeURIComponent(txt),'_blank','noopener');
 });
-$('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('sum').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select and copy the text above'}});
 }
 }

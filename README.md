@@ -6,9 +6,10 @@ Company website for **The Doron**: AI solutions, cloud services, automation & ro
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page (circuit-board hero and technology strip) |
+| `index.html` | Home page: circuit-board hero, technology strip, service cards, process, why us, partners, WhatsApp call to action |
 | `services.html`, `partners.html`, `faq.html`, `contact.html` | One page per section; the AI demo and savings calculator are tabs on `services.html` |
 | `site.css`, `site.js` | Styles and script shared by the top-level pages |
+| `assistant.js` | Project assistant on the FAQ page: answers from the FAQ list, asks follow-up questions, sends the enquiry on WhatsApp |
 | `services/*.html` | One detail page per service, plus `services.css` and `tabs-data.js` |
 | `images/` | Favicons and partner screenshots |
 | `_build/make_services.py` | Generates the `services/` files; edit content there and re-run |
@@ -34,4 +35,4 @@ Any other static host also works: GitHub Pages, Netlify or shared hosting.
 
 - Sample data in the AI assistant demo
 - The technology list in the scrolling strip
-- The contact form has no backend yet (it opens the visitor's email app)
+- The contact form and the project assistant send enquiries on WhatsApp (+91 91067 32966); there is no server backend

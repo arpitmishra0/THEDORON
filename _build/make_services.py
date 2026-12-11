@@ -340,7 +340,7 @@ def page(s):
 <body>
 <header class="nav"><div class="wrap">
 <a class="logo" href="../index.html" aria-label="The Doron home">{logo("dcutNav",40)}</a>
-<nav class="links" aria-label="Main"><a href="../services.html">Services</a><a href="../services.html#tab-ai">AI demo</a><a href="../partners.html">Partners</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a></nav>
+<nav class="links" aria-label="Main"><a href="../index.html">Home</a><a href="../services.html">Services</a><a href="../services.html#tab-ai">AI demo</a><a href="../partners.html">Partners</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a></nav>
 <a class="btn solid" href="../contact.html">Start a project</a>
 </div></header>
 <main>
@@ -442,7 +442,7 @@ footer a:hover{color:var(--amber)}
 '''
 NAVROW = r'''
 /* phone/tablet: nav links as a scrollable row under the logo */
-@media(max-width:860px){.nav .wrap{flex-wrap:wrap;row-gap:0;min-height:60px}.nav .links{display:flex;order:3;flex:1 0 100%;margin:0 -7px;padding-bottom:6px;justify-content:space-between}.nav .links a{padding:6px 7px;font-size:13.5px}html{scroll-padding-top:92px}}'''
+@media(max-width:860px){.nav .wrap{flex-wrap:wrap;row-gap:0;min-height:60px}.nav .links{display:flex;order:3;flex:1 0 100%;margin:0 -5px;padding-bottom:6px;gap:0;justify-content:space-between}.nav .links a{padding:6px 5px;font-size:13px}html{scroll-padding-top:92px}}'''
 open(os.path.join(OUT, 'services.css'), 'w', encoding='utf-8').write(CSS + "\n" + CIRCUIT + NAVROW)
 for s in S:
     open(os.path.join(OUT, s['slug'] + '.html'), 'w', encoding='utf-8').write(page(s))

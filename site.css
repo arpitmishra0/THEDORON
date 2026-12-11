@@ -646,3 +646,16 @@ main{flex:1}
 }
 .hx-wide{grid-column:span 2}
 @media(max-width:600px){.hx-svc .hx-feat b{font-size:24px}}
+/* our work */
+.hx-work{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px 28px;align-items:center;padding:20px;border:1px solid rgba(200,150,62,.55);border-radius:16px;background:radial-gradient(ellipse at 0% 0%,rgba(255,179,71,.12),transparent 60%),var(--pcb2)}
+.hx-work small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.hx-work h3{font:500 clamp(24px,2.6vw,32px)/1.1 "Newsreader",Georgia,serif;margin:4px 0 6px;color:var(--cream)}
+.hx-work-top p{margin:0;color:var(--dim);font-size:14px;line-height:1.5}
+.hx-work-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hx-work-items>div{display:grid;gap:6px;padding:14px;border:1px solid var(--trace);border-radius:12px;background:var(--pcb3)}
+.hx-work-items b{font-size:15px;color:var(--cream)}
+.hx-work-items p{margin:0;color:var(--dim);font-size:13px;line-height:1.5}
+@media(max-width:860px){.hx-work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hx-work{padding:14px}.hx-work-items{grid-template-columns:minmax(0,1fr);gap:8px}}
+.hx-work-top .btn{margin-top:14px;min-height:40px;font-size:14px;color:var(--amber);border-color:rgba(200,150,62,.6)}
+.hx-work-top .hx-more{display:inline-block;margin-top:10px;text-decoration:none}.hx-work-top .hx-more:hover{text-decoration:underline}

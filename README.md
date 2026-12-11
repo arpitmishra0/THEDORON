@@ -6,7 +6,7 @@ Company website for **The Doron**: AI solutions, cloud services, automation & ro
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page: circuit-board hero, technology strip, service cards, process, why us, partners, WhatsApp call to action |
+| `index.html` | Home page: circuit-board hero, technology strip, service cards, our work, why us, partners, WhatsApp call to action |
 | `services.html`, `partners.html`, `faq.html`, `contact.html` | One page per section; the AI demo and savings calculator are tabs on `services.html` |
 | `site.css`, `site.js` | Styles and script shared by the top-level pages |
 | `assistant.js` | Project assistant on the FAQ page: answers from the FAQ list, asks follow-up questions, sends the enquiry on WhatsApp |

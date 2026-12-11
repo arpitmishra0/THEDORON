@@ -340,7 +340,7 @@ def page(s):
 <body>
 <header class="nav"><div class="wrap">
 <a class="logo" href="../index.html" aria-label="The Doron home">{logo("dcutNav",40)}</a>
-<nav class="links" aria-label="Main"><a href="../index.html">Home</a><a href="../services.html">Services</a><a href="../services.html#tab-ai">AI demo</a><a href="../partners.html">Partners</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a></nav>
+<nav class="links" aria-label="Main"><a href="../index.html">Home</a><a href="../services.html">Services</a><a href="ai-solutions.html">AI</a><a href="../partners.html">Partners</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a></nav>
 <a class="btn solid" href="../contact.html">Start a project</a>
 </div></header>
 <main>
@@ -389,8 +389,8 @@ def page(s):
 </main>
 <footer class="band" style="padding-block:36px"><div class="wrap">
 <a class="logo" href="../index.html" aria-label="The Doron home">{logo("dcutFoot",44)}</a>
-<nav aria-label="Footer"><a href="../services.html">Services</a><a href="../services.html#tab-ai">AI demo</a><a href="../partners.html">Partners</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a></nav>
-<span>© 2026 The Doron. All rights reserved.</span>
+<nav aria-label="Footer"><a href="../services.html">Services</a><a href="ai-solutions.html">AI</a><a href="../partners.html">Partners</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a></nav>
+<span>© 2024 The Doron. All rights reserved.</span>
 </div></footer>
 </body>
 </html>

@@ -321,7 +321,7 @@ def page(s):
         n, u, t = s['partner']
         partner = f'<div class="partner"><p><b>Recommended partner.</b> {e(t)}</p><a class="btn" href="{u}" target="_blank" rel="noopener">Visit {e(n)} <span aria-hidden="true">↗</span></a></div>'
     plain = re.sub('<[^>]+>', '', s['h1'])
-    search = f'{s["title"]} service page of The Doron website: {plain} Lists what is delivered, the four-step process, example uses by industry, tools used and common questions, with a call to book a free consultation. Warm black and stone design with a brick-red accent.'
+    search = f'{s["title"]} service page of The Doron website: {plain} Lists what is delivered, the four-step process, example uses by industry, tools used and common questions, with a call to book a consultation. Warm black and stone design with a brick-red accent.'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -350,7 +350,7 @@ def page(s):
 <h1>{s["h1"]}</h1>
 <p class="lede">{e(s["lede"])}</p>
 <ul class="wins">{''.join(f"<li>{e(w)}</li>" for w in s["wins"])}</ul>
-<div class="actions"><a class="btn solid" href="../contact.html">Book a free consultation</a><a class="btn" href="#deliver">What we deliver</a></div>
+<div class="actions"><a class="btn solid" href="../contact.html">Book a consultation</a><a class="btn" href="#deliver">What we deliver</a></div>
 </div>
 <div class="orb" aria-hidden="true">{rings()}<div class="core">{svg(s["key"], sw=1.6)}</div></div>
 </div></section>
